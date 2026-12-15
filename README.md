@@ -48,3 +48,12 @@ _result_1 = [35, [72]]
 variable_1 = 35
 variable_2 = 72
 ```
+
+## Запуск с входным файлом
+
+Параметр `--input` позволяет указать путь к CFG. Без него исходник
+читается из стандартного ввода.
+
+```sh
+python3 src/tool.py --input examples/review.cfg --output output.toml
+```

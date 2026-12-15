@@ -28,10 +28,13 @@ def translate(text):
 def main():
     """Читает стандартный ввод и записывает TOML по указанному пути."""
     cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("--input", type=Path, help="входной файл CFG")
     cli.add_argument("-o", "--output", required=True, type=Path)
     args = cli.parse_args()
     try:
-        text = translate(sys.stdin.read())
+        source = (args.input.read_text(encoding="utf-8")
+                  if args.input else sys.stdin.read())
+        text = translate(source)
         args.output.write_text(text, encoding="utf-8")
     except (LarkError, OSError, ValueError, RecursionError) as error:
         print(f"ошибка: {error}", file=sys.stderr)
