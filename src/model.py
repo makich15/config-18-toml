@@ -57,7 +57,9 @@ def evaluate(statements):
     evaluator = Evaluator(definitions)
     result = {}
     for index, expression in enumerate(expressions, start=1):
-        if not isinstance(expression, Reference):
+        if isinstance(expression, Reference):
+            evaluator.resolve(expression.name)
+        else:
             result[f"_result_{index}"] = evaluator.evaluate(expression)
     for name in definitions:
         result[name] = evaluator.resolve(name)

@@ -1,10 +1,11 @@
 start: statement*
 ?statement: definition | value
-definition: "(def" NAME value ")"
+definition: "(" _DEF NAME value ")"
 ?value: NUMBER                  -> number
       | "[" [value ("," value)*] "]" -> array
       | "?(" NAME ")"          -> reference
 
+_DEF: /def(?=\s)/
 NUMBER: /[1-9][0-9]*/
 NAME: /[a-zA-Z][_a-zA-Z0-9]*/
 %import common.WS

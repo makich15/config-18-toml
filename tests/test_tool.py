@@ -26,7 +26,9 @@ class TranslatorTest(unittest.TestCase):
         (def variable_2 47)
         """
         result = tomllib.loads(translate(source))
-        self.assertEqual(list(result), ["_result_1", "variable_1", "variable_2"])
+        self.assertEqual(
+            list(result), ["_result_1", "variable_1", "variable_2"]
+        )
         self.assertEqual(result["_result_1"], [91, [47, []]])
         self.assertEqual(result["variable_1"], 91)
         self.assertEqual(result["variable_2"], 47)
@@ -39,7 +41,7 @@ class TranslatorTest(unittest.TestCase):
 
     def test_rejects_invalid_syntax(self):
         """Ноль, ведущий ноль и недопустимое имя вызывают ошибки."""
-        for source in ("0", "01", "(def _bad 2)", "[1,]", "[] #|"):
+        for source in ("0", "01", "(def _bad 2)", "[1,]", "[] #|", "(defName 2)"):
             with self.subTest(source=source), self.assertRaises(LarkError):
                 translate(source)
 
