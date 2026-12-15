@@ -41,7 +41,8 @@ class TranslatorTest(unittest.TestCase):
 
     def test_rejects_invalid_syntax(self):
         """Ноль, ведущий ноль и недопустимое имя вызывают ошибки."""
-        for source in ("0", "01", "(def _bad 2)", "[1,]", "[] #|", "(defName 2)"):
+        invalid = ("0", "01", "(def _bad 2)", "[1,]", "[] #|", "(defName 2)")
+        for source in invalid:
             with self.subTest(source=source), self.assertRaises(LarkError):
                 translate(source)
 
