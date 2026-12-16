@@ -19,7 +19,21 @@ def read_number(line):
     return value
 
 
-def split_numbers(source, comment):
+def split_trailing_numbers(source):
+    """Отделяет числа, дописанные в конце CFG отдельными строками."""
+    lines = source.splitlines(keepends=True)
+    numbers = []
+    while lines:
+        field = lines[-1].strip()
+        if field:
+            if not NUMBER.fullmatch(field):
+                break
+            numbers.append(read_number(field))
+        lines.pop()
+    return "".join(lines), list(reversed(numbers))
+
+
+def split_numbers(source, comment, *, trailing=False):
     """Отделяет числа после отметки от исходного текста варианта."""
     marker = f"{comment} {SECTION}"
     config = []
@@ -35,6 +49,8 @@ def split_numbers(source, comment):
             in_section = True
         else:
             config.append(line)
+    if trailing and not in_section:
+        return split_trailing_numbers(source)
     return "".join(config), numbers
 
 

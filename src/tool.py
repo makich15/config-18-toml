@@ -18,9 +18,9 @@ def format_value(value):
     return str(value)
 
 
-def translate(text):
+def translate(text, *, trailing=False):
     """Возвращает TOML для исходного текста."""
-    config, numbers = split_numbers(text, "::")
+    config, numbers = split_numbers(text, "::", trailing=trailing)
     fields = add_numbers(evaluate(parse(config)), numbers)
     return "".join(
         f"{name} = {format_value(value)}\n" for name, value in fields.items()
@@ -36,7 +36,7 @@ def main():
     try:
         source = (args.input.read_text(encoding="utf-8")
                   if args.input else sys.stdin.read())
-        text = translate(source)
+        text = translate(source, trailing=True)
         args.output.write_text(text, encoding="utf-8")
     except (LarkError, OSError, ValueError, RecursionError) as error:
         print(f"ошибка: {error}", file=sys.stderr)
