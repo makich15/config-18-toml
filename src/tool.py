@@ -8,6 +8,7 @@ from lark.exceptions import LarkError
 
 from model import evaluate
 from parser import parse
+from review_numbers import add_numbers, split_numbers
 
 
 def format_value(value):
@@ -19,7 +20,8 @@ def format_value(value):
 
 def translate(text):
     """Возвращает TOML для исходного текста."""
-    fields = evaluate(parse(text))
+    config, numbers = split_numbers(text, "::")
+    fields = add_numbers(evaluate(parse(config)), numbers)
     return "".join(
         f"{name} = {format_value(value)}\n" for name, value in fields.items()
     )

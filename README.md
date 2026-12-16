@@ -57,3 +57,21 @@ variable_2 = 72
 ```sh
 python3 src/tool.py --input examples/review.cfg --output output.toml
 ```
+
+## Ввод чисел отдельными строками
+
+В конце `examples/review.cfg` под строкой «Числа для TOML» замените
+два числа, оставив по одному числу на строку. Например:
+
+```text
+35
+-91.25
+```
+
+Сохраните CFG и выполните команду экспорта в TOML, указанную выше.
+В конце `output.toml` появятся поля:
+
+```toml
+number_1 = 35
+number_2 = -91.25
+```
